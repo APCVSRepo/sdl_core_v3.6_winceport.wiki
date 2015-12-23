@@ -1,5 +1,3 @@
-# Build
-
 ## Environment Configuration
 * OS: Windows7<br>
 Note: This wiki is build on windows7 32-bit system, for 64-bit system, please download corresponding software.
@@ -16,7 +14,7 @@ This should be offered by head unit OEM.
 * Go to directory of cloned repository
 * Make a new build directory and go to build directory
 Suggest make build directory with same level of source code directory in order to keep source code clean
-* Run CMake command:
+* Run CMake command:<br>
 `CMake -G "Visual Studio 9 2008" -DCMake_BUILD_TYPE="Release" -DCMAKE_WINCE_SDK="xxx" -DPORT=WinCE -DPROJECT_SDK_NAME="xxx" /Path/to/source/code`<br>
 Note: Default CMake_BUILD_TYPE value is "debug" type, should be specified if need "Release" type, CMAKE_WINCE_SDK value is WinCE 6.0 emulator name, should be offered by OEM for their WinCE. PROJECT_SDK_NAME here specify the USB library will be used in sdl core, mostly, this variable is not needed, it will use libusb to realize USB function, if this variable is used, should modify the codes in sdl core about USB function according to customized USB connection(such as iAP). For generating a dynamic library, should add open variable BUILD_TARGET_LIBRARY=ON.
 * After CMake configuration and generation both done, there will have a smartDeviceLinkCore.sln file, open it with Visual Studio 2008
@@ -25,7 +23,7 @@ Note: Default CMake_BUILD_TYPE value is "debug" type, should be specified if nee
 * Find the ALL_BUILD project, right click and then choose "Build" to build, waiting build is finished. Find the INSTALL project, right click and then choose "Build" to build, waiting build is finished.
 * After building done the executable file will be located in %BUILD_DIR%\bin
 
-# Run
+## Run
 * Clone [Web HMI] (https://github.com/LuxoftSDL/sdl_hmi.git)
 * Open `index.html` from Web HMI repository using Google Chrome browser
 * Copy all files in %BUILD_DIR%\bin directory that generated in Build steps

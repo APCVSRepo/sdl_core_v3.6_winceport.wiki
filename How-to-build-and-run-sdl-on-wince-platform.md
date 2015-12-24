@@ -5,8 +5,8 @@ Note: This wiki is build on windows7 32-bit system, for 64-bit system, please do
 Note: If ask you about adding to the Path environment variable. Press `Yes`, or set Path environment variable manually.
 * Install [Python](https://www.python.org/ftp/python/2.7.7/python-2.7.7.msi)
 * Install [Visual Studio 2008](https://www.microsoft.com/en-us/download/details.aspx?id=7873)
-* Install WinCE 6.0 emulator.<br>
-This should be offered by head unit OEM.
+* Install WinCE SDK.<br>
+Please contact your head unit OEM to offer correlative SDK.
 
 ## Build
 * Clone SmartDeviceLink reporsitory(git clone https://github.com/APCVSRepo/sdl_core_v3.6_wince.git) or directly download zip archive file.
@@ -15,7 +15,7 @@ This should be offered by head unit OEM.
 * Make a new build directory and go to build directory<br>
 Suggest make build directory in same level of source code directory in order to keep source code clean
 * Run CMake command:<br>
-`CMake -G "Visual Studio 9 2008" -DCMake_BUILD_TYPE="Release" -DCMAKE_WINCE_SDK="xxx" -DPORT=WinCE -DPROJECT_SDK_NAME="xxx" /Path/to/source/code`<br>
+`cmake -G "Visual Studio 9 2008" -DCMAKE_BUILD_TYPE="Release" -DCMAKE_WINCE_SDK="xxx" -DPORT=WinCE -DPROJECT_SDK_NAME="xxx" /Path/to/source/code`<br>
 Note:<br> 
     + `CMake_BUILD_TYPE` variable default value is "debug", should be specified if need "Release" type<br> 
     + `CMAKE_WINCE_SDK` variable value should be WinCE 6.0 emulator name which is offered by OEM.<br> 
